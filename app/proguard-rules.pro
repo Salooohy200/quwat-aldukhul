@@ -1,0 +1,2 @@
+-keep class com.example.quwatuldukhul.** { *; }
+-dontwarn java.math.BigDecimal
