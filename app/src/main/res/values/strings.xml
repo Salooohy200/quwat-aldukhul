@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قوة الدخول</string>
+    <string name="sell">البيع</string>
+    <string name="buy">الشراء</string>
+    <string name="high_label">القمة</string>
+    <string name="low_label">القاع</string>
+    <string name="high_hint">أدخل سعر القمة</string>
+    <string name="low_hint">أدخل سعر القاع</string>
+    <string name="clear_button">مسح</string>
+    <string name="sell_here">بيع من هنا</string>
+    <string name="buy_here">اشتري من هنا</string>
+    <string name="sell_condition_hint">الشرط: القمة حدثت قبل القاع على الشارت</string>
+    <string name="buy_condition_hint">الشرط: القاع حدث قبل القمة على الشارت</string>
+    <string name="error_high_le_low">يجب أن تكون القمة أكبر من القاع</string>
+    <string name="error_invalid_number">قيمة رقمية غير صالحة</string>
+</resources>
