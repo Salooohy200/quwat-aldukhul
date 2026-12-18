@@ -28,15 +28,13 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          SDKMANAGER_BIN=$(find /usr/local/lib/android/sdk -name "sdkmanager" -type f 2>/dev/null | head -n 1)
-          if [ -z "$SDKMANAGER_BIN" ]; then
-            echo "sdkmanager not found on runner"
-            exit 1
+          SDKMANAGER_BIN="/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER_BIN" ]; then
+            SDKMANAGER_BIN=$(find /usr/local/lib/android/sdk -name "sdkmanager" -type f 2>/dev/null | head -n 1)
           fi
           echo "Using: $SDKMANAGER_BIN"
-          chmod +x "$SDKMANAGER_BIN"
-          yes | "$SDKMANAGER_BIN" --licenses > /dev/null || true
-          "$SDKMANAGER_BIN" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          yes | "$SDKMANAGER_BIN" --sdk_root=/usr/local/lib/android/sdk --licenses > /dev/null || true
+          "$SDKMANAGER_BIN" --sdk_root=/usr/local/lib/android/sdk "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
